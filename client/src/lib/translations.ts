@@ -66,10 +66,12 @@ export const translations = {
     appearance: "المظهر",
     darkMode: "الوضع المظلم",
     language: "اللغة",
+    switchTheme: "التبديل بين الوضع الفاتح والمظلم",
     pointsSystem: "نظام النقاط",
     dataPrivacy: "البيانات والخصوصية",
     exportData: "تصدير البيانات",
     deleteData: "حذف جميع البيانات",
+    saveChanges: "حفظ التغييرات",
 
     // Common
     save: "حفظ",
@@ -160,10 +162,8 @@ export const translations = {
     // Settings extended
     receiveNotifications: "استقبال تنبيهات للمهام والتذكيرات",
     playSounds: "تشغيل الأصوات عند الإشعارات",
-    switchTheme: "التبديل بين الوضع الفاتح والمظلم",
     taskPoints: "نقاط إكمال المهمة",
     goalPoints: "نقاط الوصول لهدف",
-    saveChanges: "حفظ التغييرات",
     version: "الإصدار",
   },
   en: {
@@ -233,10 +233,12 @@ export const translations = {
     appearance: "Appearance",
     darkMode: "Dark Mode",
     language: "Language",
+    switchTheme: "Switch between light and dark mode",
     pointsSystem: "Points System",
     dataPrivacy: "Data & Privacy",
     exportData: "Export Data",
     deleteData: "Delete All Data",
+    saveChanges: "Save Changes",
 
     // Common
     save: "Save",
@@ -327,10 +329,8 @@ export const translations = {
     // Settings extended
     receiveNotifications: "Receive notifications for tasks and reminders",
     playSounds: "Play sounds for notifications",
-    switchTheme: "Switch between light and dark mode",
     taskPoints: "Task Completion Points",
     goalPoints: "Goal Achievement Points",
-    saveChanges: "Save Changes",
     version: "Version",
   }
 };

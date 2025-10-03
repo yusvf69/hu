@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import type { UserPreference } from "@shared/schema";
 
 export default function Settings() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
   const [notifications, setNotifications] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -49,7 +49,7 @@ export default function Settings() {
       queryClient.invalidateQueries({ queryKey: ['/api/preferences'] });
       toast({
         title: t('saveChanges'),
-        description: t('language') === 'ar' ? 'تم حفظ التغييرات بنجاح' : 'Changes saved successfully',
+        description: language === 'ar' ? 'تم حفظ التغييرات بنجاح' : 'Changes saved successfully',
       });
     },
   });
@@ -75,31 +75,31 @@ export default function Settings() {
           <div>
             <h2 className="text-lg font-semibold flex items-center gap-2 mb-4">
               <Heart className="h-5 w-5 text-primary" />
-              {t('language') === 'ar' ? 'معلوماتك الشخصية - دعي مريم تعرفك أكثر' : 'Your Personal Info - Let Mariam Know You Better'}
+              {language === 'ar' ? 'معلوماتك الشخصية - دعي مريم تعرفك أكثر' : 'Your Personal Info - Let Mariam Know You Better'}
             </h2>
             <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="user-name">
-                  {t('language') === 'ar' ? 'اسمك' : 'Your Name'}
+                  {language === 'ar' ? 'اسمك' : 'Your Name'}
                 </Label>
                 <Input
                   id="user-name"
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
-                  placeholder={t('language') === 'ar' ? 'مثال: أحمد' : 'Example: Ahmed'}
+                  placeholder={language === 'ar' ? 'مثال: أحمد' : 'Example: Ahmed'}
                   data-testid="input-user-name"
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="user-interests">
-                  {t('language') === 'ar' ? 'اهتماماتك وهواياتك' : 'Your Interests & Hobbies'}
+                  {language === 'ar' ? 'اهتماماتك وهواياتك' : 'Your Interests & Hobbies'}
                 </Label>
                 <Textarea
                   id="user-interests"
                   value={userInterests}
                   onChange={(e) => setUserInterests(e.target.value)}
-                  placeholder={t('language') === 'ar' ? 'مثال: القراءة، البرمجة، الرياضة، السفر...' : 'Example: Reading, Programming, Sports, Travel...'}
+                  placeholder={language === 'ar' ? 'مثال: القراءة، البرمجة، الرياضة، السفر...' : 'Example: Reading, Programming, Sports, Travel...'}
                   data-testid="textarea-user-interests"
                   className="min-h-[80px]"
                 />
@@ -107,13 +107,13 @@ export default function Settings() {
 
               <div className="space-y-2">
                 <Label htmlFor="user-goals">
-                  {t('language') === 'ar' ? 'أهدافك وطموحاتك' : 'Your Goals & Aspirations'}
+                  {language === 'ar' ? 'أهدافك وطموحاتك' : 'Your Goals & Aspirations'}
                 </Label>
                 <Textarea
                   id="user-goals"
                   value={userGoals}
                   onChange={(e) => setUserGoals(e.target.value)}
-                  placeholder={t('language') === 'ar' ? 'مثال: تعلم لغة جديدة، تحسين لياقتي، توفير المال...' : 'Example: Learn a new language, improve fitness, save money...'}
+                  placeholder={language === 'ar' ? 'مثال: تعلم لغة جديدة، تحسين لياقتي، توفير المال...' : 'Example: Learn a new language, improve fitness, save money...'}
                   data-testid="textarea-user-goals"
                   className="min-h-[80px]"
                 />
@@ -125,11 +125,11 @@ export default function Settings() {
                 disabled={savePreferenceMutation.isPending}
                 data-testid="button-save-personal-info"
               >
-                {t('language') === 'ar' ? '💙 حفظ معلوماتي' : '💙 Save My Info'}
+                {language === 'ar' ? '💙 حفظ معلوماتي' : '💙 Save My Info'}
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                {t('language') === 'ar' 
+                {language === 'ar' 
                   ? 'ستستخدم مريم هذه المعلومات لتفهمك بشكل أفضل وتقدم لك تجربة شخصية'
                   : 'Mariam will use this information to understand you better and provide a personalized experience'}
               </p>
@@ -146,9 +146,9 @@ export default function Settings() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label htmlFor="notifications">تفعيل الإشعارات</Label>
+                  <Label htmlFor="notifications">{t('enableNotifications')}</Label>
                   <p className="text-sm text-muted-foreground">
-                    استقبال تنبيهات للمهام والتذكيرات
+                    {t('receiveNotifications')}
                   </p>
                 </div>
                 <Switch
@@ -161,9 +161,9 @@ export default function Settings() {
 
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label htmlFor="sound">الصوت</Label>
+                  <Label htmlFor="sound">{t('sound')}</Label>
                   <p className="text-sm text-muted-foreground">
-                    تشغيل الأصوات عند الإشعارات
+                    {t('playSounds')}
                   </p>
                 </div>
                 <Switch
@@ -197,7 +197,7 @@ export default function Settings() {
                 <div className="space-y-0.5">
                   <Label>{t('language')}</Label>
                   <p className="text-sm text-muted-foreground">
-                    {t('language') === 'ar' ? 'اللغة العربية / English' : 'Arabic / English'}
+                    {language === 'ar' ? 'اللغة العربية / English' : 'Arabic / English'}
                   </p>
                 </div>
                 <LanguageToggle />
@@ -210,11 +210,11 @@ export default function Settings() {
           <div>
             <h2 className="text-lg font-semibold flex items-center gap-2 mb-4">
               <Award className="h-5 w-5" />
-              نظام النقاط
+              {t('pointsSystem')}
             </h2>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="task-points">نقاط إكمال المهمة</Label>
+                <Label htmlFor="task-points">{t('taskPoints')}</Label>
                 <Input
                   id="task-points"
                   type="number"
@@ -225,7 +225,7 @@ export default function Settings() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="goal-points">نقاط الوصول لهدف</Label>
+                <Label htmlFor="goal-points">{t('goalPoints')}</Label>
                 <Input
                   id="goal-points"
                   type="number"
@@ -235,8 +235,8 @@ export default function Settings() {
                 />
               </div>
 
-              <Button variant="outline" className="w-full">
-                حفظ التغييرات
+              <Button variant="outline" className="w-full" data-testid="button-save-points">
+                {t('saveChanges')}
               </Button>
             </div>
           </div>
@@ -246,12 +246,12 @@ export default function Settings() {
           <div>
             <h2 className="text-lg font-semibold flex items-center gap-2 mb-4">
               <Shield className="h-5 w-5" />
-              البيانات والخصوصية
+              {t('dataPrivacy')}
             </h2>
             <div className="space-y-3">
               <Button variant="outline" className="w-full justify-start" data-testid="button-export">
                 <Download className="h-4 w-4 ml-2" />
-                تصدير البيانات
+                {t('exportData')}
               </Button>
 
               <Button
@@ -260,7 +260,7 @@ export default function Settings() {
                 data-testid="button-delete-data"
               >
                 <Trash2 className="h-4 w-4 ml-2" />
-                حذف جميع البيانات
+                {t('deleteData')}
               </Button>
             </div>
           </div>
@@ -269,7 +269,7 @@ export default function Settings() {
 
       <Card className="p-4 bg-muted/50">
         <p className="text-sm text-muted-foreground text-center">
-          إدارتي - الإصدار 1.0.0
+          {language === 'ar' ? 'إدارتي - الإصدار 1.0.0' : 'Idaraty - Version 1.0.0'}
         </p>
       </Card>
     </div>
