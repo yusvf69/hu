@@ -83,6 +83,88 @@ export const translations = {
     yesterday: "أمس",
     tomorrow: "غداً",
     madeBy: "صنع بواسطة ONZ",
+    
+    // Tasks extended
+    taskTitle: "العنوان",
+    taskDescription: "الوصف (اختياري)",
+    taskCategory: "التصنيف",
+    taskDate: "التاريخ",
+    taskTime: "الوقت",
+    taskRecurrence: "التكرار",
+    selectDate: "اختر التاريخ",
+    selectTime: "اختر الوقت",
+    selectRecurrence: "اختر نمط التكرار",
+    noRecurrence: "بدون تكرار",
+    daily: "يومي",
+    weekly: "أسبوعي",
+    monthly: "شهري",
+    yearly: "سنوي",
+    saveTask: "حفظ المهمة",
+    
+    // Finance extended
+    transactionType: "نوع العملية",
+    amount: "المبلغ",
+    category: "التصنيف",
+    wallet: "المحفظة",
+    description: "الوصف",
+    selectCategory: "اختر التصنيف",
+    selectWallet: "اختر المحفظة",
+    transactionDescription: "تفاصيل العملية...",
+    saveTransaction: "حفظ العملية",
+    balance: "الرصيد",
+    
+    // Journal extended
+    addPhotoToday: "أضف صورة اليوم",
+    clickToSelect: "اضغط هنا لاختيار صورة أو اسحبها هنا",
+    selectPhoto: "اختر صورة",
+    photoCaption: "وصف الصورة (اختياري)",
+    captionPlaceholder: "اكتب وصف للحظة...",
+    savePhoto: "حفظ الصورة",
+    weeklySummary: "ملخص هذا الأسبوع",
+    photosAdded: "الصور المضافة",
+    averageMood: "متوسط المزاج",
+    consecutiveDays: "الأيام المتتالية",
+    photos: "صور",
+    days: "أيام",
+    recentMemories: "الذكريات الأخيرة",
+    
+    // Mood
+    veryBad: "سيء جداً",
+    bad: "سيء",
+    neutral: "عادي",
+    good: "جيد",
+    excellent: "ممتاز",
+    youSelected: "اخترت:",
+    
+    // Reports extended
+    downloadReport: "تحميل التقرير",
+    summaryFor: "ملخص شهر",
+    tasksCompleted: "المهام المنجزة",
+    notesCreated: "الملاحظات المُنشأة",
+    photosAddedMonth: "الصور المضافة",
+    pointsEarned: "النقاط المكتسبة",
+    moodProgress: "تطور المزاج خلال الشهر",
+    financialSummary: "الملخص المالي",
+    totalIncome: "إجمالي الدخل",
+    totalExpenses: "إجمالي المصروفات",
+    difference: "الفرق",
+    suggestions: "اقتراحات للتحسين",
+    achievementsThisMonth: "الإنجازات هذا الشهر",
+    
+    // Chat
+    aiAssistant: "مريم - المساعدة الذكية",
+    alwaysAvailable: "متاحة دائماً للمساعدة",
+    typeMessage: "اكتب رسالتك...",
+    askAnything: "اطلب أي شيء وسأساعدك في إدارة مهامك وأموالك",
+    
+    // Settings extended
+    receiveNotifications: "استقبال تنبيهات للمهام والتذكيرات",
+    playSounds: "تشغيل الأصوات عند الإشعارات",
+    switchTheme: "التبديل بين الوضع الفاتح والمظلم",
+    taskPoints: "نقاط إكمال المهمة",
+    goalPoints: "نقاط الوصول لهدف",
+    saveChanges: "حفظ التغييرات",
+    version: "الإصدار",
   },
   en: {
     // Navigation
@@ -168,6 +250,88 @@ export const translations = {
     yesterday: "Yesterday",
     tomorrow: "Tomorrow",
     madeBy: "Made by ONZ",
+    
+    // Tasks extended
+    taskTitle: "Title",
+    taskDescription: "Description (optional)",
+    taskCategory: "Category",
+    taskDate: "Date",
+    taskTime: "Time",
+    taskRecurrence: "Recurrence",
+    selectDate: "Select Date",
+    selectTime: "Select Time",
+    selectRecurrence: "Select Recurrence Pattern",
+    noRecurrence: "No Recurrence",
+    daily: "Daily",
+    weekly: "Weekly",
+    monthly: "Monthly",
+    yearly: "Yearly",
+    saveTask: "Save Task",
+    
+    // Finance extended
+    transactionType: "Transaction Type",
+    amount: "Amount",
+    category: "Category",
+    wallet: "Wallet",
+    description: "Description",
+    selectCategory: "Select Category",
+    selectWallet: "Select Wallet",
+    transactionDescription: "Transaction details...",
+    saveTransaction: "Save Transaction",
+    balance: "Balance",
+    
+    // Journal extended
+    addPhotoToday: "Add Today's Photo",
+    clickToSelect: "Click here to select a photo or drag it here",
+    selectPhoto: "Select Photo",
+    photoCaption: "Photo Caption (optional)",
+    captionPlaceholder: "Write a description for this moment...",
+    savePhoto: "Save Photo",
+    weeklySummary: "This Week's Summary",
+    photosAdded: "Photos Added",
+    averageMood: "Average Mood",
+    consecutiveDays: "Consecutive Days",
+    photos: "photos",
+    days: "days",
+    recentMemories: "Recent Memories",
+    
+    // Mood
+    veryBad: "Very Bad",
+    bad: "Bad",
+    neutral: "Neutral",
+    good: "Good",
+    excellent: "Excellent",
+    youSelected: "You selected:",
+    
+    // Reports extended
+    downloadReport: "Download Report",
+    summaryFor: "Summary for",
+    tasksCompleted: "Tasks Completed",
+    notesCreated: "Notes Created",
+    photosAddedMonth: "Photos Added",
+    pointsEarned: "Points Earned",
+    moodProgress: "Mood Progress This Month",
+    financialSummary: "Financial Summary",
+    totalIncome: "Total Income",
+    totalExpenses: "Total Expenses",
+    difference: "Difference",
+    suggestions: "Suggestions for Improvement",
+    achievementsThisMonth: "This Month's Achievements",
+    
+    // Chat
+    aiAssistant: "Mariam - AI Assistant",
+    alwaysAvailable: "Always available to help",
+    typeMessage: "Type your message...",
+    askAnything: "Ask anything and I'll help you manage your tasks and finances",
+    
+    // Settings extended
+    receiveNotifications: "Receive notifications for tasks and reminders",
+    playSounds: "Play sounds for notifications",
+    switchTheme: "Switch between light and dark mode",
+    taskPoints: "Task Completion Points",
+    goalPoints: "Goal Achievement Points",
+    saveChanges: "Save Changes",
+    version: "Version",
   }
 };
 
