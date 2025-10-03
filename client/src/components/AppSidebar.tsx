@@ -10,40 +10,52 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { Home, CheckSquare, FileText, Wallet, MessageSquare, Settings, Trophy } from "lucide-react";
+import { Home, CheckSquare, FileText, Wallet, Camera, BarChart3, MessageSquare, Settings, Trophy } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { useLanguage } from "@/lib/language-provider";
+import { TranslationKey } from "@/lib/translations";
 
-const mainItems = [
+const getMainItems = (t: (key: TranslationKey) => string) => [
   {
-    title: "الرئيسية",
+    title: t("home"),
     url: "/",
     icon: Home,
   },
   {
-    title: "المهام",
+    title: t("tasks"),
     url: "/tasks",
     icon: CheckSquare,
   },
   {
-    title: "الملاحظات",
+    title: t("notes"),
     url: "/notes",
     icon: FileText,
   },
   {
-    title: "الماليات",
+    title: t("finance"),
     url: "/finance",
     icon: Wallet,
   },
   {
-    title: "المساعدة الذكية",
+    title: t("journal"),
+    url: "/journal",
+    icon: Camera,
+  },
+  {
+    title: t("reports"),
+    url: "/reports",
+    icon: BarChart3,
+  },
+  {
+    title: t("chat"),
     url: "/chat",
     icon: MessageSquare,
   },
 ];
 
-const bottomItems = [
+const getBottomItems = (t: (key: TranslationKey) => string) => [
   {
-    title: "الإعدادات",
+    title: t("settings"),
     url: "/settings",
     icon: Settings,
   },
@@ -51,6 +63,10 @@ const bottomItems = [
 
 export function AppSidebar() {
   const [location] = useLocation();
+  const { t, language } = useLanguage();
+
+  const mainItems = getMainItems(t);
+  const bottomItems = getBottomItems(t);
 
   return (
     <Sidebar>
@@ -60,15 +76,21 @@ export function AppSidebar() {
             <Trophy className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h2 className="font-bold text-lg">إدارتي</h2>
-            <p className="text-xs text-muted-foreground">تطبيق الإدارة الشخصي</p>
+            <h2 className="font-bold text-lg">
+              {language === 'ar' ? 'إدارتي' : 'My Manager'}
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              {language === 'ar' ? 'تطبيق الإدارة الشخصي' : 'Personal Management App'}
+            </p>
           </div>
         </div>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>القائمة الرئيسية</SidebarGroupLabel>
+          <SidebarGroupLabel>
+            {language === 'ar' ? 'القائمة الرئيسية' : 'Main Menu'}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map((item) => (

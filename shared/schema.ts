@@ -57,6 +57,33 @@ export const gamification = pgTable("gamification", {
   pointsConfig: text("points_config"),
 });
 
+export const dailyPhotos = pgTable("daily_photos", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  photoUrl: text("photo_url").notNull(),
+  caption: text("caption"),
+  date: timestamp("date").notNull().defaultNow(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const moodRatings = pgTable("mood_ratings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  rating: integer("rating").notNull(),
+  note: text("note"),
+  date: timestamp("date").notNull().defaultNow(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const monthlySummaries = pgTable("monthly_summaries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  month: integer("month").notNull(),
+  year: integer("year").notNull(),
+  summary: text("summary").notNull(),
+  suggestions: text("suggestions").array(),
+  photoCount: integer("photo_count").notNull().default(0),
+  averageMood: integer("average_mood"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -80,6 +107,21 @@ export const insertBudgetSchema = createInsertSchema(budgets).omit({
   id: true,
 });
 
+export const insertDailyPhotoSchema = createInsertSchema(dailyPhotos).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertMoodRatingSchema = createInsertSchema(moodRatings).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertMonthlySummarySchema = createInsertSchema(monthlySummaries).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Task = typeof tasks.$inferSelect;
@@ -91,3 +133,9 @@ export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
 export type Budget = typeof budgets.$inferSelect;
 export type InsertBudget = z.infer<typeof insertBudgetSchema>;
 export type Gamification = typeof gamification.$inferSelect;
+export type DailyPhoto = typeof dailyPhotos.$inferSelect;
+export type InsertDailyPhoto = z.infer<typeof insertDailyPhotoSchema>;
+export type MoodRating = typeof moodRatings.$inferSelect;
+export type InsertMoodRating = z.infer<typeof insertMoodRatingSchema>;
+export type MonthlySummary = typeof monthlySummaries.$inferSelect;
+export type InsertMonthlySummary = z.infer<typeof insertMonthlySummarySchema>;
