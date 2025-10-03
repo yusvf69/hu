@@ -36,12 +36,9 @@ export function ChatBot() {
 
   const chatMutation = useMutation({
     mutationFn: async (message: string) => {
-      const response = await apiRequest<{ response: string; timestamp: string }>('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, language }),
-      });
-      return response;
+      const response = await apiRequest('POST', '/api/chat', { message, language });
+      const data = await response.json();
+      return data as { response: string; timestamp: string };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/chat/history'] });
